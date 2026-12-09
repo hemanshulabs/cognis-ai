@@ -19,6 +19,7 @@ export default defineConfig(async () => {
         miniflare: {
           bindings: {
             TEST_MIGRATIONS: migrations,
+            GEMINI_API_KEY: "",
             INGEST_API_KEY: "test-ingest-secret",
             ADMIN_TOKEN: "test-admin-secret",
           },

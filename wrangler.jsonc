@@ -38,7 +38,17 @@
     "ENABLE_RAG": "false",
     "GEMINI_DAILY_CAP": "400",
     "WORKERS_AI_NEURON_CAP": "8500",
-    "QUEUE_DAILY_OP_CAP": "8500"
+    "QUEUE_DAILY_OP_CAP": "8500",
+    "OLLAMA_BASE_URL": "http://127.0.0.1:11434",
+    "OLLAMA_MODEL": "llama3.2:3b",
+    "AI_GATEWAY_BASE_URL": ""
+  },
+  "secrets": {
+    "required": [
+      "GEMINI_API_KEY",
+      "INGEST_API_KEY",
+      "ADMIN_TOKEN"
+    ]
   },
 
   "d1_databases": [
@@ -88,7 +98,15 @@
         "ENABLE_RAG": "false",
         "GEMINI_DAILY_CAP": "400",
         "WORKERS_AI_NEURON_CAP": "8500",
-        "QUEUE_DAILY_OP_CAP": "8500"
+        "QUEUE_DAILY_OP_CAP": "8500",
+        "AI_GATEWAY_BASE_URL": ""
+      },
+      "secrets": {
+        "required": [
+          "GEMINI_API_KEY",
+          "INGEST_API_KEY",
+          "ADMIN_TOKEN"
+        ]
       },
       "triggers": {
         "crons": ["0 0 * * *"]
@@ -136,7 +154,15 @@
         "ENABLE_RAG": "false",
         "GEMINI_DAILY_CAP": "400",
         "WORKERS_AI_NEURON_CAP": "8500",
-        "QUEUE_DAILY_OP_CAP": "8500"
+        "QUEUE_DAILY_OP_CAP": "8500",
+        "AI_GATEWAY_BASE_URL": ""
+      },
+      "secrets": {
+        "required": [
+          "GEMINI_API_KEY",
+          "INGEST_API_KEY",
+          "ADMIN_TOKEN"
+        ]
       },
       "triggers": {
         "crons": ["0 0 * * *"]
