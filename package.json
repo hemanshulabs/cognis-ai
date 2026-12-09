@@ -1,0 +1,65 @@
+{
+  "name": "cognis-ai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Cognis AI: Free-tier production multi-agent banking notification pipeline on Cloudflare Workers, Hono, D1, Queues, Workers AI, and Gemini 3.5 Flash-Lite.",
+  "homepage": "https://github.com/hemanshulabs/cognis-ai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hemanshulabs/cognis-ai.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hemanshulabs/cognis-ai/issues"
+  },
+  "keywords": [
+    "cognis-ai",
+    "cloudflare-workers",
+    "hono",
+    "d1",
+    "queues",
+    "workers-ai",
+    "gemini",
+    "multi-agent"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "cf-typegen": "wrangler types",
+    "typecheck": "tsc -p tsconfig.worker.json && tsc -p tsconfig.ui.json && tsc -p tsconfig.node.json && tsc -p tsconfig.test.json",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:migrate:local": "wrangler d1 migrations apply cognis-db --local",
+    "db:migrate:staging": "wrangler d1 migrations apply cognis-db-staging --remote --env staging",
+    "db:migrate:prod": "wrangler d1 migrations apply cognis-db-prod --remote --env production",
+    "benchmark": "tsx scripts/run-benchmark.ts",
+    "deploy:dry-run": "wrangler deploy --dry-run",
+    "deploy:staging": "wrangler deploy --env staging",
+    "deploy:prod": "wrangler deploy --env production"
+  },
+  "dependencies": {
+    "hono": "^4.12.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.1",
+    "@cloudflare/vitest-plugin": "^1.11.1",
+    "@eslint/js": "^9.39.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^9.39.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.172.1"
+  }
+}

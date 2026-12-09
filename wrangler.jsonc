@@ -1,0 +1,180 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cognis-ai",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-09",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+
+  // Workers Static Assets: serves React SPA with 0 Worker CPU on asset hits
+  "assets": {
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // Workers Logs & Traces (sampled to stay well under 0.5 GB/day Free allowance)
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  },
+
+  // Daily 00:00 UTC Cron: prunes synthetic telemetry > 30d to stay under D1 500 MB limit
+  "triggers": {
+    "crons": ["0 0 * * *"]
+  },
+
+  // Default / Local Dev Environment
+  "vars": {
+    "ENVIRONMENT": "local",
+    "LLM_PROVIDER": "template",
+    "ENABLE_RAG": "false",
+    "GEMINI_DAILY_CAP": "400",
+    "WORKERS_AI_NEURON_CAP": "8500",
+    "QUEUE_DAILY_OP_CAP": "8500"
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cognis-db",
+      "database_id": "00000000-0000-4000-8000-000000000001",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  "queues": {
+    "producers": [
+      {
+        "binding": "EVENTS_QUEUE",
+        "queue": "cognis-events"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "cognis-events",
+        "max_batch_size": 2,
+        "max_batch_timeout": 2,
+        "max_retries": 3,
+        "max_concurrency": 1,
+        "dead_letter_queue": "cognis-events-dlq"
+      },
+      {
+        "queue": "cognis-events-dlq",
+        "max_batch_size": 5,
+        "max_batch_timeout": 5
+      }
+    ]
+  },
+
+  "ai": {
+    "binding": "AI",
+    "remote": true
+  },
+
+  // Bindings are non-inheritable: explicitly isolate staging and production resources
+  "env": {
+    "staging": {
+      "vars": {
+        "ENVIRONMENT": "staging",
+        "LLM_PROVIDER": "gemini",
+        "ENABLE_RAG": "false",
+        "GEMINI_DAILY_CAP": "400",
+        "WORKERS_AI_NEURON_CAP": "8500",
+        "QUEUE_DAILY_OP_CAP": "8500"
+      },
+      "triggers": {
+        "crons": ["0 0 * * *"]
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "cognis-db-staging",
+          "database_id": "00000000-0000-4000-8000-000000000002",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "queues": {
+        "producers": [
+          {
+            "binding": "EVENTS_QUEUE",
+            "queue": "cognis-events-staging"
+          }
+        ],
+        "consumers": [
+          {
+            "queue": "cognis-events-staging",
+            "max_batch_size": 2,
+            "max_batch_timeout": 2,
+            "max_retries": 3,
+            "max_concurrency": 1,
+            "dead_letter_queue": "cognis-events-staging-dlq"
+          },
+          {
+            "queue": "cognis-events-staging-dlq",
+            "max_batch_size": 5,
+            "max_batch_timeout": 5
+          }
+        ]
+      },
+      "ai": {
+        "binding": "AI"
+      }
+    },
+
+    "production": {
+      "vars": {
+        "ENVIRONMENT": "production",
+        "LLM_PROVIDER": "gemini",
+        "ENABLE_RAG": "false",
+        "GEMINI_DAILY_CAP": "400",
+        "WORKERS_AI_NEURON_CAP": "8500",
+        "QUEUE_DAILY_OP_CAP": "8500"
+      },
+      "triggers": {
+        "crons": ["0 0 * * *"]
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "cognis-db-prod",
+          "database_id": "00000000-0000-4000-8000-000000000003",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "queues": {
+        "producers": [
+          {
+            "binding": "EVENTS_QUEUE",
+            "queue": "cognis-events-prod"
+          }
+        ],
+        "consumers": [
+          {
+            "queue": "cognis-events-prod",
+            "max_batch_size": 2,
+            "max_batch_timeout": 2,
+            "max_retries": 3,
+            "max_concurrency": 1,
+            "dead_letter_queue": "cognis-events-prod-dlq"
+          },
+          {
+            "queue": "cognis-events-prod-dlq",
+            "max_batch_size": 5,
+            "max_batch_timeout": 5
+          }
+        ]
+      },
+      "ai": {
+        "binding": "AI"
+      }
+    }
+  }
+}

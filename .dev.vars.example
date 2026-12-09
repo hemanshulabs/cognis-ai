@@ -1,0 +1,13 @@
+# Copy to .dev.vars for local development (`wrangler dev` / `vite`)
+# Default to ollama or template locally so free remote Gemini/Workers AI quotas are never wasted.
+LLM_PROVIDER=ollama
+OLLAMA_BASE_URL=http://127.0.0.1:11434
+OLLAMA_MODEL=llama3.2:3b
+
+# Required secrets (set remotely with `npx wrangler secret put <NAME> --env <staging|production>`)
+GEMINI_API_KEY=
+INGEST_API_KEY=dev-ingest-secret-change-me
+ADMIN_TOKEN=dev-admin-secret-change-me
+
+# Optional AI Gateway proxy URL (empty = direct endpoint)
+AI_GATEWAY_BASE_URL=
