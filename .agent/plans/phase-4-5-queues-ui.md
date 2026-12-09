@@ -28,7 +28,7 @@
 - Deliver a clean, high-clarity React + Vite SPA served statically on the same Worker (`run_worker_first: ["/api/*"]`, zero Worker CPU spent on static asset hits).
 
 ### Files to Create
-- `vite.config.ts` — React + `@cloudflare/vite-plugin` setup outputting client assets to `dist/client`.
+- `vite.config.ts` — React SPA build outputting client assets to `dist/client` (with `/api` dev proxy to `wrangler dev` on `:8787`), served by `wrangler.jsonc` Workers Static Assets.
 - `src/ui/index.html`, `src/ui/main.tsx`, `src/ui/App.tsx`, `src/ui/api.ts`.
 - `src/ui/components/NotificationFeed.tsx` — Persona selector (Salaried, Student, HNI, Opted-Out), personalized feed cards, source badge (`Gemini` / `Workers AI` / `Template`), live `Open` / `Click` / `Dismiss` buttons.
 - `src/ui/components/PipelineXray.tsx` — Expandable 7-stage trace (`Sensis -> Memoris -> Auguris -> Arbis -> Lexis vetoes -> Nuntis Zero-PII prompt & fact check -> Vigilis lift`).

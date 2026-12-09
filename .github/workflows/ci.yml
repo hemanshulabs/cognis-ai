@@ -34,10 +34,8 @@ jobs:
       - name: Validate D1 local migrations
         run: npx wrangler d1 migrations apply cognis-db --local
 
-      - name: Build client & Worker bundle (staging env)
-        env:
-          CLOUDFLARE_ENV: staging
+      - name: Build client SPA bundle
         run: npm run build
 
       - name: Dry-run Worker deploy check
-        run: npx wrangler deploy --dry-run
+        run: npx wrangler deploy --dry-run --env staging
